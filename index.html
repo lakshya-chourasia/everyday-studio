@@ -57,7 +57,7 @@ body.studioMode{max-width:none;padding:0;background:#101217;color:#e6eaf1;color-
 .ed #clips button{font-size:12px}
 @media(max-width:800px){.ed #workspace{grid-template-columns:1fr}.ed .desk{position:static;max-height:none}.ed .stage{padding:8px;min-height:0}.ed .probar{padding:6px 10px;position:static}.ed .projectMark,#keys{display:none}.ed .actions{margin:0}.ed #projectName{flex-basis:100%;text-align:left}.ed button{min-height:38px}.ed .viewport{min-height:20vh}.ed #screen{max-height:48vh}.ed input[type=file]{width:100%}.ed .rail{gap:4px}.ed .infoBar{padding:8px}.ed .stage,.ed .desk{max-width:100vw}}
 
-.ed .guiding:after{content:"";position:absolute;inset:10%;border:1px dashed #ffffff8a;pointer-events:none;background:linear-gradient(90deg,transparent 49.9%,#fff6 50%,transparent 50.1%),linear-gradient(transparent 49.9%,#fff6 50%,transparent 50.1%)}.ed hr{border:0;border-top:1px solid #363942;margin:18px 0}.ed #screen{max-width:100%}.ed #edresult:not(:empty){position:sticky;bottom:0;background:#191d26;padding:12px;z-index:4}</style><main><header><button id=brand onclick="location.hash=''">✳ Everyday</button><button onclick="location.hash=''">All tools ↗</button></header><div id=notice role=alert></div><div id=app></div><footer>Single-device edition · Records are stored without encryption in this browser when available. Avoid sensitive identifiers on shared devices. Clearing browser data or moving this file may lose records. No automatic alerts or external verification.</footer></main>
+.ed .guiding:after{content:"";position:absolute;inset:10%;border:1px dashed #ffffff8a;pointer-events:none;background:linear-gradient(90deg,transparent 49.9%,#fff6 50%,transparent 50.1%),linear-gradient(transparent 49.9%,#fff6 50%,transparent 50.1%)}.ed hr{border:0;border-top:1px solid #363942;margin:18px 0}.ed #screen{max-width:100%}.ed #edresult:not(:empty){position:sticky;bottom:0;background:#191d26;padding:12px;z-index:4}.wfHero,.wfRow{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1px solid #dde7df;padding:18px 20px;border-radius:16px;margin:0 0 16px;flex-wrap:wrap}.wfHero strong{font-size:21px}.wfHero small{margin-top:4px;display:block}.wfRow{width:100%;margin:5px 0;text-align:left}.wfRow strong{flex:1}.wfRow small{width:165px;color:#33795b}#wfMeta{margin:18px 0}#wfTitle{font-size:clamp(24px,4vw,38px)}#wfAxes{margin-bottom:16px}#wfColumns{overflow-wrap:anywhere}#wfNav{gap:6px}#wfNav button{font-size:14px}.chooser label[hidden]{display:none!important}@media(max-width:560px){.wfRow small{width:100%}.wfRow{gap:5px}} </style><main><header><button id=brand onclick="location.hash=''">✳ Everyday</button><button onclick="location.hash=''">All tools ↗</button></header><div id=notice role=alert></div><div id=app></div><footer>Single-device edition · Records are stored without encryption in this browser when available. Avoid sensitive identifiers on shared devices. Clearing browser data or moving this file may lose records. No automatic alerts or external verification.</footer></main>
 <script>
 const $=id=>document.getElementById(id),v=id=>String($(id).value).trim(),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const tools=[
@@ -84,7 +84,7 @@ function tiles(){catalog()}
 const stages=['Applied','Interview','Offer','Closed'];
 function render(){if(!studioGuard())return;studioExit();cleanup();
 if($('trans'))cancelRead();epoch++;window.speechSynthesis?.cancel();window.scrollTo(0,0);
-if(/^#edit[0-7]$/.test(location.hash))return studio(+location.hash.slice(5));if(location.hash==='#documents')return documents();if(/^#u[0-9]+$/.test(location.hash))return utility(+location.hash.slice(2));if(!/^#[0-9]$/.test(location.hash))return home();
+if(location.hash==='#workflows')return flowHub();if(/^#flow[0-9]+$/.test(location.hash))return flowScreen(+location.hash.slice(5));if(/^#edit[0-7]$/.test(location.hash))return studio(+location.hash.slice(5));if(location.hash==='#documents')return documents();if(/^#u[0-9]+$/.test(location.hash))return utility(+location.hash.slice(2));if(!/^#[0-9]$/.test(location.hash))return home();
 i=+location.hash.slice(1);rows=db[i]??=[];let [name,,desc,cat]=tools[i];
 let fields=[
 field('a','Message or URL','area')+'Rule-based review only. Links are never opened.',
@@ -215,14 +215,18 @@ function star(k){return db.stars?.includes(k)?'★ Saved':'☆ Save'}
 let pageLimit=24,subgroup='',lastQuery='',retained=null;
 function dashboard(){
 const cats=['All','★ Saved',...unique(suite.slice(0,56).map(x=>x.group)),'Essentials','Editors'];
-$('app').innerHTML=`<section><b class=tag>EVERYDAY STUDIO · 37 TOOLS + 8 EDITORS</b><h1>What needs doing?</h1><p>Search by task, file type or output. Save a favourite to come back to it.</p><input type=search id=search value="${esc(lastQuery)}" placeholder="Try invoice IDs, PDF, rolling median or 1080…" aria-label="Search tools and presets" oninput="lastQuery=this.value;filterBy='All';subgroup='';pageLimit=24;tiles()"></section><div id=due></div><div id=filters></div><nav><h2 id=total></h2><div id=sub></div></nav><div class=grid id=tiles></div><div id=more></div>`;
+$('app').innerHTML=`<section><b class=tag>EVERYDAY STUDIO · 37 TOOL GROUPS + 8 EDITORS</b><h1>What needs doing?</h1><p>Search by task, file type or output. Save a favourite to come back to it.</p><input type=search id=search value="${esc(lastQuery)}" placeholder="Try invoice IDs, PDF, rolling median or 1080…" aria-label="Search tools and workflows" oninput="lastQuery=this.value;filterBy='All';subgroup='';pageLimit=24;tiles()"></section><div class=wfHero><div><strong>11,000 workflows & presets</strong><small id=wfHint>Filter reports, clean spreadsheets or prepare image exports.</small></div><button class=primary id=wfOpen>Browse workflows ↗</button></div><div id=due></div><div id=filters></div><nav><h2 id=total></h2><div id=sub></div></nav><div class=grid id=tiles></div><div id=more></div>`;
 let due=[...(db[5]||[]).filter(x=>x.d<=date(30)),...(db[7]||[]).filter(x=>x.d&&x.d<=date()&&!['Closed','Offer'].includes(x.s))];if(due.length)$('due').innerHTML='<article><strong>Coming up or overdue</strong>'+due.map(x=>'<div>'+esc(x.a)+' · '+esc(x.d)+'</div>').join('')+'</article>';window.categories=cats;tiles()}
 function pickCategory(j){$('search').value=lastQuery='';filterBy=window.categories[j];subgroup='';pageLimit=24;tiles()}
 function catalog(){
 let q=v('search').toLowerCase().replaceAll('×','x').split(/\s+/).filter(Boolean),cards=[],saved=filterBy==='★ Saved';
+let matches=q.length?wfCatalog.filter(x=>q.every(w=>x.key.includes(w))):wfCatalog;
+$('wfHint').textContent=q.length?matches.length.toLocaleString('en-US')+' workflow matches':'10,000 configurable workflows and 1,000 original presets.';
+$('wfOpen').onclick=()=>{wfQuery=v('search');wfPage=0;wfGroup=-1;wfFav=false;location.hash='workflows'};
 let fits=s=>q.every(w=>s.toLowerCase().replaceAll('×','x').includes(w));
 const icons=['▤','◩','▧','Aa','▦','⌘','◷','◎'];
 function push(k,a,b,c,icon){if((filterBy==='All'||filterBy===c||saved&&db.stars?.includes(k)))cards.push([k,a,b,c,icon||icons[window.categories.indexOf(c)-2]])}
+if(saved)for(let x of matches)if(x.path.startsWith('flow')&&db.stars?.includes(x.path))push(x.path,x.title,flowTypes[x.group],'Tables','✳');
 studioNames.forEach(([a,b],j)=>{if(fits(a+' '+b+' Editors '+['timeline layers split playhead thumbnail motion','layers blend opacity histogram background removal','multitrack mixer pan solo gain','subtitle timing cues','csv table row','markdown preview','json source','vector shapes layers'][j]))push('edit'+j,a,b,'Editors',['▷','◩','♫','CC','▦','¶','<>','✎'][j])});if(fits('Document Lens scan PDF photo form OCR terms Essentials'))push('documents','Document Lens','Scan a PDF, photo or form for dates, amounts and terms.','Essentials');
 for(let g of families){
 let base=g.title+' '+g.cat,all=g.all;
@@ -1210,6 +1214,82 @@ function mdView(t){return lines(t).map(l=>{let h=l.match(/^(#{1,3}) /),tag=h?'h'
 function makeWav(b,m=1){let c=b.numberOfChannels,n=b.length,d=new DataView(new ArrayBuffer(44+2*c*n)),str=(p,s)=>Array.from(s).forEach((x,i)=>d.setUint8(p+i,x.charCodeAt(0))),u=(p,x)=>d.setUint32(p,x,true),h=(p,x)=>d.setUint16(p,x,true);str(0,'RIFF');u(4,36+2*c*n);str(8,'WAVEfmt ');u(16,16);h(20,1);h(22,c);u(24,b.sampleRate);u(28,b.sampleRate*c*2);h(32,c*2);h(34,16);str(36,'data');u(40,n*c*2);for(let j=0;j<c;j++){let a=b.getChannelData(j);for(let i=0;i<n;i++)d.setInt16(44+2*(i*c+j),Math.round(32767*Math.max(-1,Math.min(1,a[i]*m))),true)}return new Blob([d],{type:'audio/wav'})}
 function parseCues(t){let seconds=s=>s.replace(',','.').split(':').reduce((a,b)=>60*a+Number(b),0);let cues=[];for(let block of t.trimEnd().replace(/\r/g,'').split(/\n[ \t]*\n/)){let a=block.split('\n'),j=a.findIndex(x=>x.includes('-->'));if(j<0)continue;let m=a[j].match(/([\d:]+[.,]\d+)\s*-->\s*([\d:]+[.,]\d+)/);if(!m)fail('Check subtitle timestamps.');cues.push({a:seconds(m[1]),b:seconds(m[2]),text:a.slice(j+1).join('\n')})}if(!cues.length)fail('No timed cues found.');return cues}
 function cueText(cues,fmt){let stamp=t=>{let n=Math.round(t*1000);return [Math.floor(n/3600000),Math.floor(n/60000)%60,Math.floor(n/1000)%60].map(x=>String(x).padStart(2,'0')).join(':')+(fmt==='srt'?',':'.')+String(n%1000).padStart(3,'0')};return (fmt==='vtt'?'WEBVTT\n\n':'')+cues.map((c,j)=>(j+1)+'\n'+stamp(c.a)+' --> '+stamp(c.b)+'\n'+c.text).join('\n\n')+'\n'}
+
+const conditions=[...sheetRules,...signatures.map(([name,re])=>[name,x=>new RegExp(re.source,re.flags.replace('g','')).test(x)])];
+const flowTypes=['Filtered reports','Conditional edits','Photo exports'];
+const reportViews=['Summary','By group','Rolling window','Running history','Fixed batches'],framing=['Centre crop','Fit on white','Top crop','Fit on black','Blurred surround'];
+const styles=FILTER_PRESETS.slice(1,11);
+const flowAxes=[
+[['Condition',conditions.map(x=>x[0])],['Measure',measures.map(x=>x[0])],['View',reportViews]],
+[['Condition',conditions.map(x=>x[0])],['Change',edits.map(x=>x[0])],['Apply to',['Matching rows','Other rows']]],
+[['Output size',sizes.map(([s,w,h])=>s+' '+w+'×'+h)],['Look',styles.map(s=>s.name)],['Framing',framing],['Format',['PNG','JPEG']]]
+];
+const flowList=[],firstFlow=[];
+const flowNorm=s=>s.toLowerCase().replaceAll('×','x').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+for(let [kind,axes] of flowAxes.entries()){
+firstFlow.push(flowList.length);
+function combine(ids){if(ids.length<axes.length){axes[ids.length][1].forEach((_,i)=>combine([...ids,i]));return}
+let title=ids.map((v,i)=>axes[i][1][v]).join(' · '),id=flowList.length;
+flowList.push({id,ids,title,kind,key:flowNorm(flowTypes[kind]+' '+title+' '+(kind===2?'image picture resize crop':'csv spreadsheet table'))})}
+combine([])}
+const wfCatalog=flowList.map(x=>({title:x.title,key:x.key,path:'flow'+x.id,group:x.kind})).concat(presets.map(p=>({title:p.title,key:flowNorm(p.group+' '+p.title),path:'u'+p.id,group:3})));
+let wfPage=0,wfGroup=-1,wfQuery='',wfFav=false,wfFacet=[];
+function flowHub(){
+$('app').innerHTML=`<section><b class=tag>EVERYDAY / WORKFLOWS</b><h1>Find a workflow</h1><p>10,000 combinations of filters, edits and exports, plus the original 1,000 presets. Choose a starting point, then adjust its settings.</p><input type=search id=wfSearch placeholder="Try invoice sum, trim edges or square noir…" aria-label="Find workflows" value="${esc(wfQuery)}"></section><div id=wfNav class=row></div><div id=wfFacet class=chooser></div><div id=wfMeta></div><div id=wfResults></div><nav id=wfPages></nav>`;
+$('wfSearch').oninput=e=>{wfQuery=e.target.value;wfPage=0;wfDraw()};wfDraw()}
+function wfDraw(){
+let axes=flowAxes[wfGroup]||[];dom('wfFacet',axes.map(([name,opts],i)=>'<label>'+name+'<select data-axis="'+i+'"><option value="">Any</option>'+opts.map((t,j)=>'<option value="'+j+'" '+(wfFacet[i]===j?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>').join(''));
+$('wfFacet').onchange=e=>{wfFacet[+e.target.dataset.axis]=e.target.value===''?null:+e.target.value;wfPage=0;wfDraw()};
+let terms=flowNorm(wfQuery).split(' '),a=wfCatalog.filter(x=>(wfGroup===-1||wfGroup===x.group)&&(!axes.length||wfFacet.every((n,i)=>n==null||flowList[+x.path.slice(4)].ids[i]===n))&&(!wfFav||db.stars?.includes(x.path))&&terms.every(t=>x.key.includes(t)));
+let per=18,max=Math.max(0,Math.ceil(a.length/per)-1);wfPage=Math.min(wfPage,max);
+dom('wfNav',['All',...flowTypes,'Original presets'].map((n,i)=>btn(n,'wfGroup='+(i-1)+';wfFacet=[];wfPage=0;wfDraw()',wfGroup===i-1?'primary':'')).join('')+btn('★ Saved','wfFav=!wfFav;wfPage=0;wfDraw()',wfFav?'primary':''));
+dom('wfMeta','<p>'+a.length.toLocaleString('en-US')+' results · Page '+(wfPage+1)+' of '+(max+1)+'</p>');
+dom('wfResults',a.slice(wfPage*per,wfPage*per+per).map(x=>`<button class=wfRow onclick="location.hash='${x.path}'"><small>${flowTypes[x.group]||'Original preset'}</small><strong>${esc(x.title)}</strong><span>↗</span></button>`).join('')||'<article>Try a shorter search or clear the saved filter.</article>');
+dom('wfPages',(wfPage?btn('← Previous','wfPage--;wfDraw();scrollTo(0,0)'):'')+(wfPage<max?btn('Next →','wfPage++;wfDraw();scrollTo(0,0)','primary'):''))}
+function wfLookup(kind,ids){return firstFlow[kind]+ids.reduce((n,x,i)=>n*flowAxes[kind][i][1].length+x,0)}
+function exampleData(i){
+let values=['','A','Unique',' A ','two  spaces','two\nlines','हिन्दी','123','001','-12','0','Text','no-email','docs.example.org','=SUM(A1)','small','😊','2027-01-01','Apple','USA','abc','ab','9','1','A'];
+let x=i<25?values[i]:signatures[i-25][2];
+let rows=[['Check','Amount','Team','Note']];for(let j=0;j<7;j++){let yes=j<4;let f=i===2?'Item '+j:i===1&&yes?'A':yes?x:'other '+j;rows.push([f,[15,48,12,32,19,35,46][j],j%2?'East':'West','  • ABC  file-0'+j+' 😊  '])}
+return rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n')}
+function flowTable(kind,ids,t,sepKey,colNum,valueNum,groupNum,width,conditionArg,editArg){
+let [ci,mi,vi]=ids,[ruleName,match]=conditions[ci],[header,...rows]=parseCSV(t,sep(sepKey));
+if(!rows.length||rows.length>10000)fail('Use a header and 1–10,000 data rows.');
+let a=int(colNum,1,header.length)-1,b=int(valueNum,1,header.length)-1,counts=new Map;
+rows.forEach(r=>counts.set(r[a],(counts.get(r[a])||0)+1));
+let matches=rows.map(r=>!!match(r[a],conditionArg,counts)),count=matches.filter(Boolean).length;
+if(kind===1){let [label,edit]=edits[mi],changed=0;
+let data=rows.map((r,i)=>{if(matches[i]===!!vi)return r;let copy=r.slice();copy[b]=edit(r[b],editArg);if(copy[b]!==r[b])changed++;return copy});
+let result=csvFile([header,...data]);result.text=changed+' cells changed · '+(vi?rows.length-count:count)+' eligible rows · '+label+'\n'+result.text;result.name='edited.csv';return result}
+let values=rows.filter((r,i)=>matches[i]);if(!count)fail('No rows matched. Try another column or condition.');
+let [name,measure]=measures[mi],numbers=values.map(r=>num(r[b])),calc=x=>{let v=measure(x);if(!Number.isFinite(v))fail('Result is outside the supported range.');return Number(v.toPrecision(12))};
+let output;
+if(vi===0)output=[['Condition','Column','Matches',name],[ruleName,header[b],count,calc(numbers)]];
+else if(vi===1){let j=int(groupNum,1,header.length)-1,groups=new Map;values.forEach((r,i)=>{if(!groups.has(r[j]))groups.set(r[j],[]);groups.get(r[j]).push(numbers[i])});output=[[header[j],'Matches',name],...[...groups].map(([key,a])=>[key,a.length,calc(a)])]}
+else{if(vi===3&&count>1500)fail('Running history supports 1,500 matched rows.');let w=vi===3?1:int(width,1,vi===2?Math.min(500,count):10000);output=[['First matched position','Last matched position',name]];for(let j=0;j<count;j+=vi===4?w:1){let start=vi===3?0:j,end=vi===3?j+1:Math.min(j+w,count);if(vi===2&&end-j<w)break;output.push([start+1,end,calc(numbers.slice(start,end))])}}
+let result=csvFile(output);result.name='report.csv';result.text=count+' of '+rows.length+' rows matched · '+name+' of '+header[b]+' = '+calc(numbers)+' overall\n'+result.text;return result}
+async function flowPhoto(ids,f){
+let [si,li,fi,ti]=ids,[label,w,h]=sizes[si],look=styles[li],a=look.adj,src=await raster(f),c=canvas(w,h),g=c.getContext('2d',{willReadFrequently:true});
+g.imageSmoothingQuality='high';
+if(fi===4){g.save();g.filter='blur('+Math.max(1,w/50)+'px)';let z=1.25*Math.max(w/src.width,h/src.height);g.drawImage(src,(w-src.width*z)/2,(h-src.height*z)/2,src.width*z,src.height*z);g.restore()}
+else if(fi===1||fi===3){g.fillStyle=fi===1?'white':'black';g.fillRect(0,0,w,h)}
+g.save();g.filter='brightness('+(100+(a.brightness||0))+'%) contrast('+(100+(a.contrast||0))+'%) saturate('+(100+(a.saturation||0))+'%)';g.drawImage(src,...placement(src.width,src.height,w,h,fi>=3?1:fi));g.restore();
+let pixels=g.getImageData(0,0,w,h);cutoutTone(pixels.data,{temperature:0,tint:0,grain:0,highlights:0,shadows:0,...a},'none');g.putImageData(pixels,0,0);
+if(a.vignette){let grad=g.createRadialGradient(w/2,h/2,0,w/2,h/2,Math.hypot(w,h)/2);grad.addColorStop(0,'transparent');grad.addColorStop(1,'rgba(0,0,0,'+a.vignette/100+')');g.globalCompositeOperation='source-atop';g.fillStyle=grad;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over'}
+let res=await imageOut(c,ti?'jpeg':'png',.93);res.name=cleanName(label+'-'+look.name+'-'+w+'x'+h)+(ti?'.jpg':'.png');return res}
+function flowScreen(index){
+let def=flowList[index];if(!def)return flowHub();let kind=def.kind,ids=def.ids.slice(),photo=kind===2,axes=flowAxes[kind];
+dom('app',`<section><b class=tag>WORKFLOWS / ${flowTypes[kind].toUpperCase()}</b><h1 id=wfTitle></h1><p>${photo?'Export a styled image at an exact size. Use PNG to retain transparency.':kind?'Check one column, then edit a target column only on the selected rows. The original file stays unchanged.':'Filter rows before calculating a statistic. Use plain numeric values, with a header row.'}</p><button onclick="location.hash='workflows'">← Browse workflows</button></section><article><div class=chooser id=wfAxes>${axes.map(([label,options],i)=>field('ax'+i,label,options)).join('')}</div>${photo?control('wfImage','Choose an image','file','','accept="image/jpeg,image/png,image/webp"'):control('wfFile','Upload CSV or TSV','file','','accept=".csv,.tsv,.txt"')+field('wfTable','Paste or edit the table','area')+field('wfSep','Delimiter',['Comma','Tab','Semicolon'])+'<div class=chooser>'+control('wfCond','Check column number','number',1)+control('wfValue',kind?'Column to edit':'Numeric column','number',kind?4:2)+control('wfGroup','Group column','number',3)+control('wfWidth','Window or batch size','number',3)+'<div id=wfArgBox></div><div id=wfEditBox></div></div><small id=wfColumns></small>'}<nav>${action('wfRun',photo?'Export image':'Run workflow',true)}${photo?'':action('wfDemo','Try sample')}${action('star','Save')}</nav><div id=out role=status></div></article>`);
+axes.forEach((_,i)=>$('ax'+i).selectedIndex=ids[i]);
+function cols(){try{let a=parseCSV($('wfTable').value,sep(v('wfSep')));$('wfColumns').textContent=(a.length-1)+' data rows · '+a[0].map((x,j)=>(j+1)+' = '+x).join(' · ').slice(0,400)}catch{$('wfColumns').textContent='Check the delimiter and row lengths.'}}
+function refreshFlow(){cleanup();$('wfRun').disabled=false;dom('out','');index=wfLookup(kind,ids);def=flowList[index];$('wfTitle').textContent=def.title;$('star').textContent=star('flow'+index);
+if(photo)return;let cond=conditions[ids[0]],edit=edits[ids[1]];$('wfGroup').parentElement.hidden=kind!==0||ids[2]!==1;$('wfWidth').parentElement.hidden=kind!==0||![2,4].includes(ids[2]);
+dom('wfArgBox',cond[2]?control('wfArg','Condition · '+cond[2],'text',cond[3]):'');dom('wfEditBox',kind&&edit[2]?control('wfEdit','Edit · '+edit[2],'text',edit[3]):'');cols()}
+$('wfAxes').onchange=()=>{ids=axes.map((_,j)=>$('ax'+j).selectedIndex);history.replaceState(null,'','#flow'+wfLookup(kind,ids));refreshFlow()};
+$('star').onclick=()=>mark('flow'+index);
+if(!photo){$('wfDemo').onclick=()=>{$('wfTable').value=exampleData(ids[0]);$('wfSep').selectedIndex=0;$('wfCond').value=1;$('wfValue').value=kind?4:2;$('wfGroup').value=3;$('wfWidth').value=3;refreshFlow()};$('wfTable').onchange=cols;$('wfSep').onchange=cols;
+$('wfFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;if(f.size>5000000)return say('Choose a table under 5 MB.');$('wfTable').value=await f.text();$('wfSep').value=/\.tsv$/i.test(f.name)?'Tab':'Comma';cols()}}
+$('wfRun').onclick=async()=>{cleanup();let token=jobId;$('wfRun').disabled=true;try{let r;if(photo){let f=$('wfImage').files[0];if(!f)fail('Choose an image.');say('Rendering…');r=await flowPhoto(ids,f)}else r=flowTable(kind,ids,$('wfTable').value,v('wfSep'),v('wfCond'),v('wfValue'),v('wfGroup'),v('wfWidth'),$('wfArg')?.value,$('wfEdit')?.value);if(token!==jobId)return;let u=linkFor(r.blob);dom('out',(photo?'<img alt="Export preview" src="'+u+'">':'')+'<pre>'+esc(r.text)+'</pre><a class=primary href="'+u+'" download="'+esc(r.name)+'">Download '+esc(r.name)+' · '+size(r.blob.size)+'</a>')}catch(e){if(token===jobId)say(e.message)}finally{if(token===jobId)$('wfRun').disabled=false}};refreshFlow()}
 
 window.onhashchange=render;render()
 </script><script>
