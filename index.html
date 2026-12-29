@@ -144,7 +144,7 @@ section:has(.art) .tag{font-size:10px;letter-spacing:1.25px;margin-bottom:12px}
 @media(max-width:370px){.ed .stack{grid-template-columns:minmax(0,1fr)}.ed #backTools{font-size:16px}.ed .actions button{font-size:13px}}
 @media(max-height:480px){.ed .jump{position:static}.studioMode .ed{padding-bottom:12px}.ed #edresult:not(:empty){bottom:0}.ed .probar{position:static}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-</style><main><header><button id=brand onclick="location.hash=''">✳ Everyday</button><button onclick="location.hash=''">All tools ↗</button></header><div id=notice role=alert></div><div id=app></div><footer>Single-device edition · Records are stored without encryption in this browser when available. Avoid sensitive identifiers on shared devices. Clearing browser data or moving this file may lose records. No automatic alerts or external verification.</footer></main>
+</style><main><header><button id=brand onclick="location.hash=''">✳ Everyday</button><button onclick="location.hash=''">All tools ↗</button></header><div id=notice role=alert></div><div id=app></div><footer><nav><button onclick="location.hash='workflows'">Browse workflows and presets ↗</button></nav>Single-device edition · Records are stored without encryption in this browser when available. Avoid sensitive identifiers on shared devices. Clearing browser data or moving this file may lose records. No automatic alerts or external verification.</footer></main>
 <script>
 const $=id=>document.getElementById(id),v=id=>String($(id).value).trim(),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const tools=[
@@ -313,7 +313,7 @@ $('app').innerHTML=`<section><svg class=art viewBox="0 0 400 270" aria-hidden="t
 <g transform="rotate(6 285 191)"><rect x="195" y="161" width="160" height="64" rx="16" fill="#202838" stroke="#537775"/>
 <circle cx="227" cy="193" r="18" fill="#d5f897"/><path d="M222 185L235 193L222 201Z" fill="#18392e"/>
 <path stroke="#ffa679" stroke-width="5" stroke-linecap="round" d="M260 189v8m9-17v26m9-32v38m9-27v16m9-11v6m9-17v28m9-32v36m9-26v16m9-11v6"/></g>
-<path fill="#e1fea3" d="M57 22Q60 51 86 53Q60 56 57 84Q54 56 28 53Q54 50 57 22M349 78Q351 95 366 97Q351 99 349 116Q347 99 332 97Q347 95 349 78"/><circle cx="64" cy="218" r="7" fill="#ffa679"/></svg><b class=tag>EVERYDAY STUDIO</b><h1>What needs doing?</h1><p>Explore 37 tool groups and 8 creative editors.</p><input type=search id=search value="${esc(lastQuery)}" placeholder="Search tools and workflows" aria-label="Search tools and workflows" oninput="lastQuery=this.value;filterBy='All';subgroup='';pageLimit=24;tiles()"></section><div class=wfHero><div><strong>11,000 workflows & presets</strong><small id=wfHint>Filter reports, clean spreadsheets or prepare image exports.</small></div><button class=primary id=wfOpen>Browse workflows ↗</button></div><div id=due></div><div id=filters></div><nav><h2 id=total></h2><div id=sub></div></nav><div class=grid id=tiles></div><div id=more></div>`;
+<path fill="#e1fea3" d="M57 22Q60 51 86 53Q60 56 57 84Q54 56 28 53Q54 50 57 22M349 78Q351 95 366 97Q351 99 349 116Q347 99 332 97Q347 95 349 78"/><circle cx="64" cy="218" r="7" fill="#ffa679"/></svg><b class=tag>EVERYDAY STUDIO</b><h1>What needs doing?</h1><p>52 tools and tool groups · 8 creative editors</p><input type=search id=search value="${esc(lastQuery)}" placeholder="Search tools and editors" aria-label="Search tools and editors" oninput="lastQuery=this.value;filterBy='All';subgroup='';pageLimit=24;tiles()"></section><div id=due></div><div id=filters></div><nav><h2 id=total></h2><div id=sub></div></nav><div class=grid id=tiles></div><div id=more></div>`;
 let due=[...(db[5]||[]).filter(x=>x.d<=date(30)),...(db[7]||[]).filter(x=>x.d&&x.d<=date()&&!['Closed','Offer'].includes(x.s))];if(due.length)$('due').innerHTML='<article><strong>Coming up or overdue</strong>'+due.map(x=>'<div>'+esc(x.a)+' · '+esc(x.d)+'</div>').join('')+'</article>';window.categories=cats;tiles()}
 function pickCategory(j){$('search').value=lastQuery='';filterBy=window.categories[j];subgroup='';pageLimit=24;tiles()}
 function glyph(k,icon){
@@ -322,14 +322,11 @@ if(k==='documents')d='M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M7 9h10M7 13h10M7 17h5';
 return d?'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>':icon}
 function catalog(){
 let q=v('search').toLowerCase().replaceAll('×','x').split(/\s+/).filter(Boolean),cards=[],saved=filterBy==='★ Saved';
-let matches=q.length?wfCatalog.filter(x=>q.every(w=>x.key.includes(w))):wfCatalog;
-$('wfHint').textContent=q.length?matches.length.toLocaleString('en-US')+' workflow matches':'Clean spreadsheets, build reports or export images.';
-$('wfOpen').onclick=()=>{wfQuery=v('search');wfPage=0;wfGroup=-1;wfFav=false;location.hash='workflows'};
 let fits=s=>q.every(w=>s.toLowerCase().replaceAll('×','x').includes(w));
 const icons=['▤','◩','▧','Aa','▦','⌘','◷','◎'];
 function push(k,a,b,c,icon){if((filterBy==='All'||filterBy===c||saved&&db.stars?.includes(k)))cards.push([k,a,b,c,icon||icons[window.categories.indexOf(c)-2]])}
-if(saved)for(let x of matches)if(x.path.startsWith('flow')&&db.stars?.includes(x.path))push(x.path,x.title,flowTypes[x.group],'Tables','✳');
 studioNames.forEach(([a,b],j)=>{if(fits(a+' '+b+' Editors '+['timeline layers split playhead thumbnail motion','layers blend opacity histogram background removal','multitrack mixer pan solo gain','subtitle timing cues','csv table row','markdown preview','json source','vector shapes layers'][j]))push('edit'+j,a,b,'Editors',['▷','◩','♫','CC','▦','¶','<>','✎'][j])});if(fits('Document Lens scan PDF photo form OCR terms Essentials'))push('documents','Document Lens','Scan a PDF, photo or form for dates, amounts and terms.','Essentials');
+suite.slice(featureStart).forEach(({title,desc,group},j)=>{if(fits([title,desc,group].join(' ')))push('u'+(featureStart+j),title,desc,group)});
 for(let g of families){
 let base=g.title+' '+g.cat,all=g.all;
 if(saved){for(let j of all){let x=suite[j];if(db.stars?.includes('u'+j)&&fits(base+' '+x.title+' '+x.group+' '+x.desc))push('u'+j,x.title,g.title+' · '+x.desc,g.cat)}continue}
@@ -339,7 +336,7 @@ let id=found[0]??all[0],details=q.length&&found.length?suite[id].title+(found.le
 push('u'+id,g.title,details,g.cat)}
 tools.forEach(([a,b,c,d],j)=>{if(fits(a+' '+c+' '+d+' Essentials'))push(String(j),a,c+' · '+d,'Essentials',b)});
 $('filters').innerHTML='<select aria-label="Tool category" onchange="pickCategory(this.selectedIndex)">'+window.categories.map(c=>'<option '+(c===filterBy?'selected':'')+'>'+(c==='All'?'All categories':c)+'</option>').join('')+'</select><div class=row>' +window.categories.map((c,j)=>btn(c,'pickCategory('+j+')',c===filterBy?'primary':'')).join('')+'</div>';
-$('total').textContent=cards.length+(saved?' saved tasks':cards.length===1?' tool':' tools');
+$('total').textContent=cards.length+(saved?' saved tasks':cards.length===1?' catalogue entry':' catalogue entries');
 $('sub').innerHTML='';
 $('tiles').innerHTML=cards.map(([k,a,b,c,icon])=>`<div class=card><button class=tile onclick="location.hash='${k}'"><span><i style="background:${['#cef2bf','#ffdfb7','#d9e4ff','#efddff','#fbe1d9','#ccefe9','#f6e9b6','#d5e9ea',['#e1dcff','#d4eedc','#ffdfd0','#d9e8ff','#d4f1e9','#f7e6bd','#e0e4fc','#ffdfec'][+k.slice(4)]][window.categories.indexOf(c)-2]}">${glyph(k,icon)}</i><small>${c}</small></span><strong>${esc(a)}</strong><small>${esc(b)}</small></button><button class=fav aria-pressed="${!!db.stars?.includes(k)}" aria-label="Toggle favourite ${esc(a)}" onclick="mark('${k}')"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4Q5 3 6 3H18Q19 3 19 4V21L12 16L5 21Z" stroke="currentColor" stroke-width="1.8" fill="${db.stars?.includes(k)?'currentColor':'none'}"/></svg></button></div>`).join('')||'<article>No matches. Try All or bookmark a task.</article>';
 $('more').innerHTML=''}
@@ -1337,7 +1334,7 @@ flowList.push({id,ids,title,kind,key:flowNorm(flowTypes[kind]+' '+title+' '+(kin
 combine([])}
 const wfCatalog=flowList.map(x=>({title:x.title,key:x.key,path:'flow'+x.id,group:x.kind})).concat(presets.map(p=>({title:p.title,key:flowNorm(p.group+' '+p.title),path:'u'+p.id,group:3})));
 let wfPage=0,wfGroup=-1,wfQuery='',wfFav=false,wfFacet=[];
-function flowHub(){
+function flowHub(){wfQuery='';wfGroup=-1;wfPage=0;wfFacet=[];
 $('app').innerHTML=`<section><svg class=art viewBox="0 0 400 270" aria-hidden="true" fill="none">
 <ellipse cx="202" cy="139" rx="193" ry="80" transform="rotate(-22 202 139)" stroke="#91d4a3" stroke-dasharray="5 7"/>
 <g transform="rotate(11 225 131)"><rect x="118" y="42" width="202" height="160" rx="17" fill="#b0a8fe"/></g>
@@ -1404,6 +1401,78 @@ $('star').onclick=()=>mark('flow'+index);
 if(!photo){$('wfDemo').onclick=()=>{$('wfTable').value=exampleData(ids[0]);$('wfSep').selectedIndex=0;$('wfCond').value=1;$('wfValue').value=kind?4:2;$('wfGroup').value=3;$('wfWidth').value=3;refreshFlow()};$('wfTable').onchange=cols;$('wfSep').onchange=cols;
 $('wfFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;if(f.size>5000000)return say('Choose a table under 5 MB.');$('wfTable').value=await f.text();$('wfSep').value=/\.tsv$/i.test(f.name)?'Tab':'Comma';cols()}}
 $('wfRun').onclick=async()=>{cleanup();let token=jobId;$('wfRun').disabled=true;try{let r;if(photo){let f=$('wfImage').files[0];if(!f)fail('Choose an image.');say('Rendering…');r=await flowPhoto(ids,f)}else r=flowTable(kind,ids,$('wfTable').value,v('wfSep'),v('wfCond'),v('wfValue'),v('wfGroup'),v('wfWidth'),$('wfArg')?.value,$('wfEdit')?.value);if(token!==jobId)return;let u=linkFor(r.blob);dom('out',(photo?'<img alt="Export preview" src="'+u+'">':'')+'<pre>'+esc(r.text)+'</pre><a class=primary href="'+u+'" download="'+esc(r.name)+'">Download '+esc(r.name)+' · '+size(r.blob.size)+'</a>')}catch(e){if(token===jobId)say(e.message)}finally{if(token===jobId)$('wfRun').disabled=false}};refreshFlow()}
+
+const featureStart=suite.length;
+{
+function countOf(n,max=10000){if(!Number.isInteger(+n)||n<1||n>max)fail('Enter a whole number from 1 to '+max);return +n}
+const lines=s=>s.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+group='PDF'
+tool('PDF form inspector','List interactive fields, field types and available choices without uploading the PDF.',[pdfIn],async f=>{
+let fields=(await loadPdf(f)).getForm().getFields();
+return fields.map(x=>[x.getName(),x.constructor.name,...(x.getOptions?.()||[])].join(' · ')).join('\n')||'No interactive form fields found.'})
+tool('PDF metadata editor','Set the title, author, subject and keywords in a copy. Blank fields clear these properties.',[pdfIn,...['Title','Author','Subject','Keywords, comma separated'].map(x=>[x+' (optional)'])],async(f,t,a,s,k)=>{
+let d=await loadPdf(f);d.setTitle(t);d.setAuthor(a);d.setSubject(s);d.setKeywords(k.split(',').map(x=>x.trim()));return pdfOut(d,'properties')})
+tool('PDF handout maker','Place slides on landscape A4 sheets for printing. Interactive elements become static.',[pdfIn,['Slides per sheet',['2','4','6']]],async(f,n)=>{
+let src=await loadPdf(f),d=await newPdf(),p,w=810/(n==6?3:2),h=564/(n==2?1:2);
+for(let [j,x] of src.getPages().entries()){
+if(!(j%n))p=d.addPage([842,596]);if(x.getRotation().angle%360)fail('Use slides with zero page rotation.');
+if(!x.node.Contents())continue;
+let slide=await d.embedPage(x),r=Math.min((w-10)/slide.width,(h-10)/slide.height),a=r*slide.width,b=r*slide.height;
+p.drawPage(slide,{x:16+j%(n==6?3:2)*w+(w-a)/2,y:580-(Math.floor(j%n/(n==6?3:2))+.5)*h-b/2,width:a,height:b})}
+return pdfOut(d,'handout')})
+group='Images'
+tool('Contact sheet','Build a labelled thumbnail grid from multiple photos in filename order.',[['Select images',M,pic],['Columns',N,3]],async(fs,n)=>{
+n=Math.min(countOf(n,10),fs.length);let c=canvas(n*320,Math.ceil(fs.length/n)*248),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#182a24';g.font='16px sans-serif';
+for(let [j,f] of ordered(fs).entries()){let b=await createImageBitmap(f),r=Math.min(300/b.width,200/b.height),x=j%n*320,y=Math.floor(j/n)*248;g.drawImage(b,x+160-b.width*r/2,y+110-b.height*r/2,b.width*r,b.height*r);b.close();g.fillText(f.name,x+10,y+232,300)}
+return imageOut(c)})
+tool('Image difference map','Highlight changed pixels between equally sized images. Unchanged areas appear grey.',[imIn,['Comparison image',F,pic],['Channel tolerance (0–255)',N,8]],async(f,b,t)=>{
+let c=await raster(f),d=await raster(b),w=c.width,h=c.height;if(d.width!==w||d.height!==h||t<0||t>255)fail('Match dimensions and use tolerance 0–255.');
+let g=c.getContext('2d'),a=g.getImageData(0,0,w,h),z=d.getContext('2d').getImageData(0,0,w,h).data,v=a.data,n=0;
+for(let i=0;i<v.length;i+=4){let changed=false;for(let k=i;k<i+4;k++)if(Math.abs(v[k]-z[k])>t)changed=true;let y=(v[i]+v[i+1]+v[i+2])/4;if(changed)n++;v.set(changed?[255,35,86,255]:[y,y,y,255],i)}
+g.putImageData(a,0,0);let r=await imageOut(c);r.text=n+' pixels changed ('+(100*n/w/h).toFixed(3)+'%)';return r})
+tool('Image tile splitter','Cut a panorama or poster into numbered PNG tiles and download a ZIP.',[imIn,['Rows',N,1],['Columns',N,3]],async(f,r,n)=>{
+let c=await raster(f),z=zip();r=countOf(r,Math.min(12,c.height));n=countOf(n,Math.min(12,c.width));
+for(let i=0;i<r;i++)for(let j=0;j<n;j++){let x=Math.floor(c.width*j/n),y=Math.floor(c.height*i/r),a=canvas(Math.floor(c.width*(j+1)/n)-x,Math.floor(c.height*(i+1)/r)-y);a.getContext('2d').drawImage(c,-x,-y);z.file('row-'+(i+1)+'-col-'+(j+1)+'.png',await (await encode(a,'png')).arrayBuffer())}
+return zipped(z,'tiles')})
+group='Writing'
+tool('Mail merge','Generate personalised text files from CSV rows using {{column}} placeholders. Nothing is sent.',[['CSV with headers',T,'Name,Role\nAsha,Designer\nSam,Developer'],['Template',T,'Hello {{Name}}, thank you for applying for {{Role}}.']],async(s,t)=>{
+let [head,...a]=parseCSV(s);countOf(a.length,2000);if(new Set(head).size!==head.length)fail('Use unique headers.');let z=zip(),preview;
+a.forEach((r,i)=>{let body=t.replace(/\{\{([^{}]+)\}\}/g,(_,k)=>{if(!head.includes(k))fail('Unknown column '+k);return r[head.indexOf(k)]});preview??=body;z.file('letter-'+(i+1)+'.txt',body)});let out=await zipped(z,'letters');out.text=preview;return out})
+tool('Job description comparison','Find frequently mentioned job terms missing from your résumé. Uses literal matches.',[['Job description',T],['Résumé text',T]],(a,b)=>{
+let tokens=s=>s.toLowerCase().match(/[\p{L}\d][\p{L}\d+#.-]*/gu)?.map(x=>x.replace(/\.+$/,'')).filter(x=>x.length>1&&!/^(the|to|with|an|as|and|are|of|for|in|this|our|is|on|or|you|we|will|your|be)$/.test(x))||[],have=new Set(tokens(b)),m=new Map;
+for(let x of tokens(a))m.set(x,(m.get(x)||0)+1);
+return [false,true].map(ok=>(ok?'Found':'Missing')+'\n'+[...m].filter(([x])=>have.has(x)===ok).sort((a,b)=>b[1]-a[1]).map(([x,n])=>x+' × '+n).join(', ')).join('\n\n')})
+group='Tables'
+tool('Record reconciliation','Compare two CSV snapshots by unique first-column ID and report added, removed and changed values.',[['Before CSV',T,'id,status\n1,Open\n2,New'],['After CSV',T,'id,status\n1,Closed\n3,New']],(a,b)=>{
+let [h,...x]=parseCSV(a),[k,...y]=parseCSV(b);if(JSON.stringify(h)!==JSON.stringify(k))fail('Use the same headers in the same order.');
+function index(r){let m=new Map(r.map(v=>[v[0],v]));if(m.size!==r.length||m.has(''))fail('Use unique nonempty IDs.');return m}
+let l=index(x),r=index(y),out=[['ID','Change','Column','Before','After']];
+for(let [id,row] of l)if(!r.has(id))out.push([id,'Removed','',JSON.stringify(row),'']);else row.forEach((v,j)=>{if(v!==r.get(id)[j])out.push([id,'Edited',h[j],v,r.get(id)[j]])});
+for(let [id,row] of r)if(!l.has(id))out.push([id,'Added','','',JSON.stringify(row)]);
+return out.length===1?'No changes.':csvFile(out)})
+tool('Schedule conflict finder','Find overlapping bookings per room or person. Paste CSV rows for a single day using 24-hour times.',[['Resource,start,end,description',T,'Resource,start,end,description\nHall,09:00,10:30,Review\nHall,10:00,11:00,Demo']],s=>{
+let a=parseCSV(s).slice(1),out=[];countOf(a.length,2000);
+for(let [j,[k,b,e,t]] of a.entries()){if(!k||!t||![b,e].every(x=>/^([01]\d|2[0-3]):[0-5]\d$/.test(x))||b>=e)fail('Check row '+(j+2));
+for(let [l,u,v,w] of a.slice(0,j))if(l===k&&u<e&&b<v){out.push(k+' · '+w+' / '+t+' · '+(u>b?u:b)+'–'+(v<e?v:e));if(out.length>=5000)return out.join('\n')+'\nShowing first 5000 conflicts.'}}
+return out.join('\n')||'No overlaps.'})
+group='Web'
+tool('JSON structure comparison','Locate added, removed and changed properties in nested JSON using JSON Pointer paths.',[['Original JSON',T,'{"a":1}'],['Updated JSON',T,'{"a":2}']],(a,b)=>{
+let out=[];function walk(x,y,p){if(x===y)return;if(x&&y&&typeof x==='object'&&typeof y==='object'&&Array.isArray(x)===Array.isArray(y)){for(let k of new Set([...Object.keys(x),...Object.keys(y)]))walk(Object.hasOwn(x,k)?x[k]:undefined,Object.hasOwn(y,k)?y[k]:undefined,p+'/'+k.replaceAll('~','~0').replaceAll('/','~1'))}else out.push((p||'(root)')+'  '+(JSON.stringify(x)??'[absent]')+' → '+(JSON.stringify(y)??'[absent]'))}walk(JSON.parse(a),JSON.parse(b),'');return out.join('\n')||'Identical content.'})
+tool('Sitemap generator','Turn one site’s public URLs into an XML sitemap. Removes fragments and duplicate links.',[['One absolute URL per line',T]],s=>{
+let host,urls=new Set;for(let x of lines(s)){let u=new URL(x);host??=u.origin;if(!/^https?:$/.test(u.protocol)||u.origin!==host||u.username||u.password)fail('Use public HTTP or HTTPS links from one origin.');u.hash='';urls.add(u.href)}
+countOf(urls.size,50000);return file('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...urls].map(x=>'<url><loc>'+x.replaceAll('&','&amp;')+'</loc></url>').join('\n')+'\n</urlset>','sitemap.xml','application/xml',urls.size+' unique URLs')})
+tool('Unix timestamp reader','Convert seconds or milliseconds to UTC and local dates in bulk.',[['One timestamp per line',T],['Unit',['Seconds','Milliseconds']]],(s,u)=>lines(s).map(x=>{let d=new Date(Number(x)*(u==='Seconds'?1000:1));return x+' · '+(isNaN(d)?'Invalid':d.toISOString()+' · '+d.toLocaleString())}).join('\n'))
+group='Daily'
+tool('Team draw','Randomly assign people to balanced groups without repeating names.',[['One name per line',T],['Teams',N,2]],(s,n)=>{
+let a=lines(s);if(new Set(a).size!==a.length)fail('Distinguish people with the same name.');n=countOf(n,a.length);
+for(let j=a.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}
+let teams=Array.from({length:n},()=>[]);a.forEach((x,i)=>teams[i%n].push(x));return teams.map((r,j)=>'Team '+(j+1)+' · '+r.join(', ')).join('\n')})
+tool('Task dependency planner','Group tasks into parallel stages and flag blocked or circular dependencies.',[['One task per line. After a colon, list prerequisites separated by commas.',T,'Design\nBuild: Design\nTest: Build\nDocs: Design\nRelease: Test, Docs']],s=>{
+let todo=new Map,stages=[];for(let x of lines(s)){let [name,req='',extra]=x.split(':');name=name.trim();if(!name||todo.has(name)||extra!==undefined)fail('Use distinct task names and one colon per line.');todo.set(name,req.split(',').map(t=>t.trim()).filter(Boolean))}
+countOf(todo.size,2000);for(let r of todo.values())for(let x of r)if(!todo.has(x))fail('Unknown task '+x);
+while(todo.size){let ready=[...todo].filter(([,r])=>r.every(x=>!todo.has(x))).map(([x])=>x);if(!ready.length){stages.push('Blocked by a cycle · '+[...todo.keys()].join(', '));break}stages.push('Stage '+(stages.length+1)+' · '+ready.join(', '));ready.forEach(x=>todo.delete(x))}
+return stages.join('\n')})
+}
 
 function layoutReview(){
 const sizes=[[320,568],[390,844],[430,932],[768,1024],[844,390],[1024,768],[1440,900]],routes=['','workflows','flow0','documents','u0','0',...studioNames.map((_,i)=>'edit'+i)]
