@@ -419,6 +419,7 @@ let base=g.title+' '+g.cat,all=g.all;
 if(saved){for(let j of all){let x=suite[j];if(db.stars?.includes(toolKey(j))&&fits(base+' '+x.title+' '+x.group+' '+x.desc))push(toolKey(j),x.title,g.title+' · '+x.desc,g.cat)}continue}
 let found=q.length?all.filter(j=>{let x=suite[j];return fits(base+' '+x.title+' '+x.group+(' '+x.desc))}):all;
 if(!found.length&&!fits(base+' '+g.desc))continue;
+if(q.length){let score=j=>suite[j].title.toLowerCase()===v('search').toLowerCase()?2:fits(suite[j].title)?1:0;found.sort((a,b)=>score(b)-score(a))}
 let id=found[0]??all[0],details=q.length&&found.length?suite[id].title+(found.length>1?' · '+(found.length-1)+' more matches':''):g.desc;
 push(toolKey(id),g.title,details,g.cat)}
 tools.forEach(([a,b,c,d],j)=>{if(fits(a+' '+c+' '+d+' Essentials'))push(String(j),a,c+' · '+d,'Essentials',b)});
