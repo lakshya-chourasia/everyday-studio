@@ -310,6 +310,54 @@ header .sizeBar button,header .sizeBar button:last-child{min-height:44px;min-wid
 }
 @media(max-width:410px){header>button:last-child{display:none}#app section:has(.art) h1{font-size:1.8rem}#app .art{top:64px;width:29%}#app .tag{font-size:.69rem}}
 @media(max-width:340px){#app section:has(.art) h1{max-width:none}#app .art{display:none}}
+:root{--ink:#151722;--leaf:#191c27;--acid:#cefa65;--lineLight:#d3d4cd;--heavy:"Arial Black","Inter Tight","Arial",Roboto,system-ui,sans-serif}
+body{color:var(--ink);background:#f7f6ef}
+#brand,#total,#tiles .tile strong,#app section h1,#guideHeading{font-family:var(--heavy);font-weight:900;letter-spacing:-.04em}
+#brand{font-size:1.78rem;color:var(--ink);letter-spacing:-.058em}
+header>button:last-child,#filters button.primary,#app #filters .primary,#workform .primary,.primary{background:var(--ink);color:#fff}
+header>button:last-child,.sizeBar,#filters button{border:1.5px solid var(--ink);font-weight:750}
+#app section{background:#171925;color:white;border-radius:20px}
+#app section:has(.art){padding:clamp(28px,3.5vw,52px);background:radial-gradient(ellipse at 94% 90%,#393358 0%,transparent 56%),#171925}
+#app section .tag,.howHead{font-weight:850;letter-spacing:.14em}
+#app section .tag{color:var(--acid)}
+#app section h1{letter-spacing:-.052em;line-height:1.04;-webkit-text-stroke:.012em currentColor}
+#app section:has(.art) h1{font-size:clamp(3rem,6.2vw,5.4rem);line-height:.96;text-wrap:initial;max-width:65%}
+#app section h1 em{font-style:normal;color:var(--acid)}
+#app section p,#app section:not(:has(.art)) p{color:#edf0f7;font-weight:500}
+#app section:has(.art) p{margin-top:1.25rem}
+#app #search{border-radius:12px;font-weight:600;box-shadow:4px 4px 0 var(--acid);color:var(--ink)}
+#search::placeholder{color:#555766}
+#filters button,#filters select{background:transparent;color:var(--ink);font-weight:700}
+#filters select{border:2px solid;background:#fff}
+#total{font-size:1.58rem}
+#tiles .card,.how,#app .panel,#app article:not(.ed){border:1.6px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink)}
+#tiles .tile strong{color:var(--ink);font-size:1.35rem;line-height:1.15;letter-spacing:-.036em}
+#tiles .tile>small,#sub,.steps p,#guideDialog>p{color:#434653;font-weight:450}
+#tiles .tile span small,.card .fav{color:#303340;font-weight:750}
+#tiles .tile i{border:1.5px solid var(--ink);border-radius:11px;color:var(--ink);font-weight:800}
+.card .learn{border-color:#dddde2;font-weight:750}
+.card .learn:after{background:var(--acid);border-radius:50%;width:29px;height:29px;display:grid;place-content:center;color:var(--ink)}
+#guideDialog{color:var(--ink);border:2px solid var(--ink)}
+.guideLayout .how,.guideLayout .panel>label{background:#f0f6df;border-color:var(--ink)}
+.how summary,.steps b,#workform label,.ed .how summary,.ed summary,.ed #projectName,.ed button.primary{font-weight:750}
+.steps li:before,.ed .steps li:before,.ed button.primary,.ed a.primary,.ed .chosen{background:var(--acid);color:var(--ink);border-color:var(--acid)}
+.ed .steps p{color:#dae2ee}
+.ed .how summary,.ed .sectionTag,.ed .projectMark{color:var(--acid)}
+.ed input[type=range]{accent-color:var(--acid)}
+@media(hover:hover){#tiles .card:hover{transform:translate(-2px,-3px);box-shadow:5px 6px 0 var(--ink)}#filters button:not(.primary):hover,header .sizeBar button:hover{background:var(--acid)}}
+@media(max-width:680px){
+#brand{font-size:1.45rem}
+#app section:has(.art){padding:22px 18px 26px}
+#app section:has(.art) h1{font-size:clamp(2rem,9vw,3.1rem);max-width:100%;line-height:1}
+#app section:has(.art) .art{top:82px;right:0;width:31%}
+#app section:has(.art) p{margin-top:18px}
+#tiles .tile strong{font-size:1.15rem}
+#total{font-size:1.3rem}
+#tiles{gap:16px}
+}
+@media(max-width:370px){#app section:has(.art) .art{display:none}}
+@media(min-width:371px) and (max-width:680px){#app section:has(.art) h1{font-size:min(9vw,3.1rem)}#app section:has(.art) .art{top:calc(42px + 10vw);width:29%}}
+@media(min-width:681px) and (max-width:900px){#app section:has(.art) h1{font-size:6.6vw}}
 </style><dialog id=guideDialog aria-labelledby=guideHeading></dialog><main><header><button id=brand aria-label="Everyday home" onclick="location.hash=''">✳ Everyday</button><div class=sizeBar role=group aria-label="Text size"><button onclick="adjustSize(-5)" aria-label="Decrease text size">A−</button><output id=fontLevel>100%</output><button onclick="adjustSize(5)" aria-label="Increase text size">A+</button></div><button onclick="location.hash=''">All tools ↗</button></header><div id=notice role=alert></div><div id=app></div><footer>Single-device edition · Records are stored without encryption in this browser when available. Avoid sensitive identifiers on shared devices. Clearing browser data or moving this file may lose records. No automatic alerts or external verification.</footer></main>
 <script>
 const $=id=>document.getElementById(id),v=id=>String($(id).value).trim(),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -481,7 +529,7 @@ $('app').innerHTML=`<section><svg class=art viewBox="0 0 400 270" aria-hidden="t
 <g transform="rotate(6 285 191)"><rect x="195" y="161" width="160" height="64" rx="16" fill="#202838" stroke="#537775"/>
 <circle cx="227" cy="193" r="18" fill="#d5f897"/><path d="M222 185L235 193L222 201Z" fill="#18392e"/>
 <path stroke="#ffa679" stroke-width="5" stroke-linecap="round" d="M260 189v8m9-17v26m9-32v38m9-27v16m9-11v6m9-17v28m9-32v36m9-26v16m9-11v6"/></g>
-<path fill="#e1fea3" d="M57 22Q60 51 86 53Q60 56 57 84Q54 56 28 53Q54 50 57 22M349 78Q351 95 366 97Q351 99 349 116Q347 99 332 97Q347 95 349 78"/><circle cx="64" cy="218" r="7" fill="#ffa679"/></svg><b class=tag>EVERYDAY STUDIO</b><h1>What will you make?</h1><p>${37+suite.length-featureStart} tools and tool groups · 8 creative editors</p><input type=search id=search value="${esc(lastQuery)}" placeholder="Try “merge PDF” or “crop”" aria-label="Search tools and editors" oninput="lastQuery=this.value;filterBy='All';subgroup='';pageLimit=24;tiles()"></section><div id=due></div><div id=filters></div><nav><h2 id=total></h2><div id=sub></div></nav><div class=grid id=tiles></div><div id=more></div>`;
+<path fill="#e1fea3" d="M57 22Q60 51 86 53Q60 56 57 84Q54 56 28 53Q54 50 57 22M349 78Q351 95 366 97Q351 99 349 116Q347 99 332 97Q347 95 349 78"/><circle cx="64" cy="218" r="7" fill="#ffa679"/></svg><b class=tag>EVERYDAY STUDIO</b><h1>What will<br><em>you make?</em></h1><p>${37+suite.length-featureStart} tools and tool groups · 8 creative editors</p><input type=search id=search value="${esc(lastQuery)}" placeholder="Try “merge PDF” or “crop”" aria-label="Search tools and editors" oninput="lastQuery=this.value;filterBy='All';subgroup='';pageLimit=24;tiles()"></section><div id=due></div><div id=filters></div><nav><h2 id=total></h2><div id=sub></div></nav><div class=grid id=tiles></div><div id=more></div>`;
 let due=[...(db[5]||[]).filter(x=>x.d<=date(30)),...(db[7]||[]).filter(x=>x.d&&x.d<=date()&&!['Closed','Offer'].includes(x.s))];if(due.length)$('due').innerHTML='<article><strong>Coming up or overdue</strong>'+due.map(x=>'<div>'+esc(x.a)+' · '+esc(x.d)+'</div>').join('')+'</article>';window.categories=cats;tiles()}
 function pickCategory(j){$('search').value=lastQuery='';filterBy=window.categories[j];subgroup='';pageLimit=24;tiles()}
 function glyph(k,icon){
